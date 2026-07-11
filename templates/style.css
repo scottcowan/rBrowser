@@ -2152,3 +2152,36 @@ mark {
         left: 0 !important;
     }
 }
+
+
+/* Ceefax teletext theme — scoped via ceefaxThemeClass() in index.html,
+   applied when the loaded NomadNet page path contains /ceefax/.
+   Matches web67.co.uk's CEEFAX24: B612 Mono font, pure primary colors,
+   flat black background, no scanlines/blur — double height via
+   transform: scaleY(2) on bold spans, same trick web67 uses on <p>. */
+@font-face { font-family: 'B612 Mono'; font-weight: 400; src: url('/templates/b612mono-regular.ttf'); }
+@font-face { font-family: 'B612 Mono'; font-weight: 700; src: url('/templates/b612mono-bold.ttf'); }
+
+.page-content.ceefax-theme {
+    background: #000 !important;
+    color: #fff !important;
+    font-family: 'B612 Mono', 'Consolas', monospace !important;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: 0;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 10px !important;
+}
+
+.page-content.ceefax-theme span[style*="font-weight: bold"] {
+    display: inline-block;
+    transform: scaleY(2);
+    transform-origin: 0 0;
+    font-weight: 700;
+}
+
+.page-content.ceefax-theme a {
+    text-decoration: none !important;
+    font-family: inherit;
+}

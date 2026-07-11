@@ -169,6 +169,9 @@
     <script src="../script/purify.min.js"></script>
 
     <script>
+        function ceefaxThemeClass(pathOrUrl) {
+            return (pathOrUrl && pathOrUrl.indexOf('/ceefax/') !== -1) ? ' ceefax-theme' : '';
+        }
         let selectedNode = null;
         let currentRequest = null;
         let currentRawContent = '';
@@ -359,7 +362,7 @@ class BrowserTab {
             // Restore raw view if it was enabled
             if (wasRawView && this.currentRawContent && viewToggle) {
                 content.innerHTML = escapeHtml(this.currentRawContent);
-                content.className = 'page-content raw';
+                content.className = 'page-content raw' + ceefaxThemeClass(this.currentUrl);
                 viewToggle.textContent = 'Rendered';
                 this.isRawView = true;
                 
@@ -1027,7 +1030,7 @@ function toggleViewTab() {
         // Switching back to rendered view
         const renderedHtml = parseMicronContent(tab.currentRawContent);
         content.innerHTML = renderedHtml;
-        content.className = 'page-content';
+        content.className = 'page-content' + ceefaxThemeClass(tab.currentUrl);
         
         // Restore the ASCII optimization state if it was enabled
         if (tab.asciiOptimized) {
@@ -1046,7 +1049,7 @@ function toggleViewTab() {
     } else {
         // Switching to raw view
         content.innerHTML = escapeHtml(tab.currentRawContent);
-        content.className = 'page-content raw';
+        content.className = 'page-content raw' + ceefaxThemeClass(tab.currentUrl);
         toggle.textContent = 'Rendered';
         tab.isRawView = true;
         
@@ -1666,7 +1669,7 @@ function fetchPageByUrlTab(hash, path, originalUrl) {
                     
                     const renderedHtml = parseMicronContent(response.content);
                     if (pageContent) pageContent.innerHTML = renderedHtml;
-                    if (pageContent) pageContent.className = 'page-content';
+                    if (pageContent) pageContent.className = 'page-content' + ceefaxThemeClass(path);
                     
                     if (pageTitle) {
                         pageTitle.innerHTML = `<span class="node-name">${nodeName}</span>`;
@@ -2860,7 +2863,7 @@ function fetchPageByUrlTab(hash, path, originalUrl) {
                         
                         const renderedHtml = parseMicronContent(response.content);
                         if (pageContent) pageContent.innerHTML = renderedHtml;
-                        if (pageContent) pageContent.className = 'page-content';
+                        if (pageContent) pageContent.className = 'page-content' + ceefaxThemeClass(path);
                         
                         if (pageTitle) {
                             pageTitle.innerHTML = `<span class="node-name">${nodeName}</span>`;
